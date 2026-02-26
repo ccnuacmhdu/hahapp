@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+set -eu
+
+ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+WRAPPER_JAR="$ROOT_DIR/gradle/wrapper/gradle-wrapper.jar"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+  echo "gradle-wrapper.jar 未提交到仓库（避免二进制文件）。"
+  echo "你可以："
+  echo "  1) 用 Android Studio 打开本工程，让它自动下载/生成 wrapper；或"
+  echo "  2) 本机已安装 Gradle 的话，运行：gradle wrapper"
+  echo ""
+  if command -v gradle >/dev/null 2>&1; then
+    exec gradle "$@"
+  else
+    echo "未找到系统 gradle，请使用 Android Studio 打开 android/ 工程。"
+    exit 1
+  fi
+fi
+
+exec java -classpath "$WRAPPER_JAR" org.gradle.wrapper.GradleWrapperMain "$@"
+

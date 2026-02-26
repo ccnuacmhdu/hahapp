@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+*.iml
+*.log
+
+# Android / Gradle
+**/.gradle/
+**/build/
+**/.kotlin/
+**/local.properties
+**/.cxx/
+**/.externalNativeBuild/
+**/captures/
+
