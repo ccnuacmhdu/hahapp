@@ -1,31 +1,86 @@
-# hahapp
-## 闪球（Shanqiu）— 从 0 到 1 的 Android 极简小游戏
+# 闪球（Shanqiu）
 
-这是一个从零搭出来、可直接运行的 Android 小游戏 MVP：**拖动蓝色小球，躲开下落的红球，活得越久分越高**。
+一个用 Kotlin + Jetpack Compose 写的**极简但上头**的 Android 小游戏：
+- 拖动蓝球躲避下落红球
+- **第 1 关 30 秒通关**
+- **第 2 关地狱模式（更快、更密）**
+- 最高分本地保存
 
-### 为什么它“简单但有商业价值”
+## 预览（Screenshots）
 
-- **超低上手成本**：单手拖动即可玩，适合碎片时间。
-- **强对比与挑战性**：速度随时间递增，天然促发“再来一局”。
-- **容易商业化**：
-  - 激励视频：复活一次 / 翻倍结算
-  - 皮肤：球体皮肤、拖尾、背景主题
-  - 排行榜（后续）：好友/地区榜提升留存
+> 图片在 `output/` 目录下（你可以替换为自己的截图）
 
-### 这个仓库包含什么
+- `output/shanqiu01.png`
+- `output/shangqiu02.png`
+- `output/shangqiu03.png`
 
-- `android/`：Android 工程（Kotlin + Jetpack Compose）
-  - **单屏游戏**：Canvas 绘制 + `withFrameNanos` 游戏循环
-  - **计分**：按生存秒数计分
-  - **最高分**：本地保存（SharedPreferences）
-  - **UI**：开始 / 暂停 / 结束弹层
+## 已打包文件（APK）
 
-### 如何运行（Android Studio）
+- **Debug APK**：`output/app-debug.apk`
+
+> Debug 包适合测试，不适合上架商店。上架需要签名的 Release 包（见下文）。
+
+## 项目结构
+
+- `android/`：Android Studio 工程
+  - `app/`：主模块
+- `output/`：你放的截图与打包产物（APK）
+
+## 如何运行（Android Studio）
 
 1. 用 Android Studio 打开 `android/`
-2. 等待 Gradle Sync（会自动下载依赖）
-3. 运行 `app`
+2. 等待 **Gradle Sync** 完成（第一次会下载 Gradle/依赖/SDK，比较慢是正常的）
+3. 准备设备（二选一）：
+   - **模拟器**：`Tools → Device Manager → Create device`
+   - **真机**：连接 USB（开启开发者选项与 USB 调试）
+4. 右上角选择运行配置 `app`，点 **Run ▶**
 
-> 说明：为了避免在仓库里提交二进制文件，本项目可能不包含 `gradle-wrapper.jar`。  
-> 直接用 Android Studio 打开工程即可正常 Sync/Build。
+## Gradle Sync 到底在干啥？
+
+`Sync Project with Gradle Files` 会：
+- 读取 `build.gradle.kts` / `settings.gradle.kts`
+- 下载 Gradle、Android Gradle Plugin、三方依赖
+- 生成 IDE 需要的工程模型（这样才能 Run、识别资源、代码补全等）
+
+所以**第一次很慢**，后面会快很多。
+
+## 如何打包 APK
+
+### 方式 A：Android Studio 一键打包（推荐新手）
+
+- Debug APK（可直接安装测试）：
+  - `Build → Build Bundle(s) / APK(s) → Build APK(s)`
+- Release APK（用于发布/上架前的签名包）：
+  - `Build → Generate Signed Bundle / APK…`
+  - 选择 `APK`，创建/选择 keystore（务必备份）
+
+生成的 APK 通常在：
+- `android/app/build/outputs/apk/debug/app-debug.apk`
+- `android/app/build/outputs/apk/release/app-release.apk`
+
+### 方式 B：命令行打包
+
+在 `android/` 目录执行：
+- `./gradlew assembleDebug`
+- `./gradlew assembleRelease`
+
+## 如何安装到手机
+
+### 安装 Debug/Release APK
+
+1. 把 APK 传到手机（AirDrop/微信文件/网盘均可）
+2. 在手机上点开 APK 安装
+3. 若提示“禁止安装未知来源应用”，按系统提示到设置里允许该来源
+
+## 常见问题（Troubleshooting）
+
+### 1) 下载很慢 / 连接被重置
+
+- Gradle 分发包与依赖下载可能会受网络影响
+- 如果遇到 `Connection reset`，优先换网络或配置代理
+
+### 2) 模拟器镜像下载很慢
+
+- 选更小的系统镜像（例如 API 34，尽量不选 Google Play 版本）
+- 或优先用真机测试（速度通常更快）
 
